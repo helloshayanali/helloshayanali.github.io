@@ -11,6 +11,8 @@
 :root{color-scheme:dark;--bg:#0B0A12;--panel:#14121F;--panel2:#1A1729;--line:#2A2640;--ink:#F4F2FB;--soft:#CFCAE3;--mute:#A9A3C4;--p:#8B5CF6;--o:#FF8A3D;--grad:linear-gradient(100deg,#8B5CF6 0%,#D86AB0 50%,#FF8A3D 100%);--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body);overflow-x:hidden}
+@media (min-width:1400px){body{font-size:18.5px}}
+@media (min-width:1800px){body{font-size:20px}}
 h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
 a{color:var(--o)}a:focus-visible,button:focus-visible{outline:2px solid var(--o);outline-offset:3px}
 .g{background:var(--grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
@@ -26,16 +28,25 @@ a{color:var(--o)}a:focus-visible,button:focus-visible{outline:2px solid var(--o)
 <style>
 #prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;z-index:20}
 .glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(139,92,246,.13),transparent 60%)}
-.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 75%)}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;animation:gridmove 30s linear infinite}
+@keyframes gridmove{to{background-position:56px 56px}}
+.fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fx i{position:absolute;border-radius:50%;filter:blur(110px);animation:roam 26s ease-in-out infinite alternate}
+.fx i:nth-child(1){width:46vw;height:46vw;left:-14vw;top:8vh;background:#8B5CF6;opacity:.22}
+.fx i:nth-child(2){width:42vw;height:42vw;right:-14vw;top:34vh;background:#FF8A3D;opacity:.16;animation-delay:-9s}
+.fx i:nth-child(3){width:36vw;height:36vw;left:30vw;bottom:-18vw;background:#D86AB0;opacity:.16;animation-delay:-16s}
+@keyframes roam{from{transform:translate(0,0) scale(1)}to{transform:translate(7vw,-9vh) scale(1.2)}}
+.fx b{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.5;animation:rise 14s linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:0}15%{opacity:.6}to{transform:translateY(-110vh);opacity:0}}
 .bar{position:sticky;top:0;z-index:10;background:rgba(11,10,18,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.bar>div{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between}
+.bar>div{max-width:1680px;margin:0 auto;padding:14px clamp(20px,4vw,72px);display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between}
 .logo{font:800 20px var(--display);color:var(--ink);text-decoration:none}
 .bar nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}
 .bar nav a{color:var(--mute);text-decoration:none;transition:color .2s}.bar nav a:hover{color:var(--ink)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.wrap{max-width:1680px;margin:0 auto;padding:0 clamp(20px,4vw,72px);position:relative;z-index:1}
 main,footer{position:relative;z-index:1}
 </style>
-<div id="prog"></div><div class="bg"></div><div class="glow" id="glow"></div>
+<div id="prog"></div><div class="bg"></div><div class="fx" aria-hidden="true"><i></i><i></i><i></i><b style="left:6%;top:95%;animation-delay:-0s;animation-duration:16s"></b><b style="left:14%;top:100%;animation-delay:-5s;animation-duration:20s"></b><b style="left:24%;top:92%;animation-delay:-9s;animation-duration:14s"></b><b style="left:33%;top:98%;animation-delay:-3s;animation-duration:18s"></b><b style="left:44%;top:96%;animation-delay:-11s;animation-duration:22s"></b><b style="left:55%;top:100%;animation-delay:-7s;animation-duration:15s"></b><b style="left:63%;top:94%;animation-delay:-2s;animation-duration:19s"></b><b style="left:72%;top:98%;animation-delay:-13s;animation-duration:17s"></b><b style="left:81%;top:100%;animation-delay:-6s;animation-duration:21s"></b><b style="left:90%;top:95%;animation-delay:-10s;animation-duration:16s"></b><b style="left:96%;top:99%;animation-delay:-4s;animation-duration:18s"></b><b style="left:50%;top:90%;animation-delay:-1s;animation-duration:24s"></b></div><div class="glow" id="glow"></div>
 <header class="bar"><div>
 <a class="logo" href="#top">Shayan Ali</a>
 <nav aria-label="Sections"><a href="#about">About</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#volunteering">Volunteering</a><a href="#contact">Contact</a></nav>
@@ -48,12 +59,12 @@ main,footer{position:relative;z-index:1}
 .o2{width:440px;height:440px;background:#FF8A3D;top:60px;right:-160px;opacity:.36;animation-delay:-6s}
 .o3{width:300px;height:300px;background:#D86AB0;bottom:-120px;left:38%;opacity:.28;animation-delay:-3s}
 @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,40px) scale(1.12)}}
-.hero .in{position:relative;padding:96px 24px 72px;display:flex;flex-wrap:wrap;gap:56px 40px;align-items:center;justify-content:space-between}
+.hero .in{position:relative;padding:96px clamp(20px,4vw,72px) 72px;display:flex;flex-wrap:wrap;gap:56px 40px;align-items:center;justify-content:space-between}
 .hero .l{flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
 .tag{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(20,18,31,.8);font-size:14px;font-weight:500;color:var(--soft)}
 .tag i{width:8px;height:8px;border-radius:50%;background:#4ADE80;animation:ping 2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}100%{box-shadow:0 0 0 12px rgba(74,222,128,0)}}
-.hero h1{font-weight:800;font-size:clamp(50px,9.5vw,112px);line-height:.98;letter-spacing:-.035em}
+.hero h1{font-weight:800;font-size:clamp(50px,9.5vw,150px);line-height:.98;letter-spacing:-.035em}
 .role{font:600 clamp(20px,3vw,30px) var(--display);color:var(--soft);min-height:1.4em}
 .role b{color:var(--o)}.caret{display:inline-block;width:3px;height:1em;background:var(--o);margin-left:4px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -64,7 +75,7 @@ main,footer{position:relative;z-index:1}
 .btn.p{background:var(--grad);background-size:200% auto;color:#14101F;box-shadow:0 10px 30px -10px rgba(255,138,61,.6);animation:shine 5s linear infinite}
 .btn.s{border:1px solid #3B3560;color:var(--ink);background:rgba(20,18,31,.6)}
 .btn.s:hover{border-color:var(--o)}
-.pic{position:relative;flex:0 1 380px;width:min(380px,82vw);aspect-ratio:1;margin-inline:auto}
+.pic{position:relative;flex:0 1 clamp(340px,30vw,540px);width:min(clamp(340px,30vw,540px),82vw);aspect-ratio:1;margin-inline:auto}
 .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#8B5CF6,#D86AB0,#FF8A3D,#8B5CF6);animation:spin 8s linear infinite;filter:blur(2px)}
 .ring::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--bg)}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -166,6 +177,7 @@ main,footer{position:relative;z-index:1}
 .job .wh{display:inline-block;margin-left:10px;padding:3px 10px;border:1px solid #3B3560;border-radius:999px;font-size:12px;font-weight:700;color:var(--soft);letter-spacing:.04em;text-transform:uppercase}
 .job ul{position:relative;margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--soft)}
 .job[hidden]{display:none}
+@media (min-width:1280px){.tl{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-left:0;align-items:start}.tl::before,.tl::after,.job::before{display:none}}
 </style>
 <section id="journey" class="sec wrap">
 <p class="eyebrow rv">Journey</p>
