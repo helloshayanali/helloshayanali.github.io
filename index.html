@@ -3,215 +3,385 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shayan Ali, community manager</title>
+<title>Shayan Ali, community manager and inventory controller</title>
+<meta name="description" content="Shayan Ali: Web3 community manager (about 459,000 members moderated), inventory controller and former Pakistan Navy sailor. Full portfolio and CV.">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-/* One dark world: near-black violet ground, purple-to-orange gradient as the single signature. Bricolage Grotesque display, DM Sans body. */
+/* One dark world: near-black violet, purple-to-orange gradient as the signature, lots of motion. Bricolage Grotesque display, DM Sans body. */
 :root{color-scheme:dark;--bg:#0B0A12;--panel:#14121F;--panel2:#1A1729;--line:#2A2640;--ink:#F4F2FB;--soft:#CFCAE3;--mute:#A9A3C4;--p:#8B5CF6;--o:#FF8A3D;--grad:linear-gradient(100deg,#8B5CF6 0%,#D86AB0 50%,#FF8A3D 100%);--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body);overflow-x:hidden}
 h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
 a{color:var(--o)}a:focus-visible,button:focus-visible{outline:2px solid var(--o);outline-offset:3px}
-.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.g{background:var(--grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
 </head>
 <body>
 
 <style>
-.bar{position:sticky;top:0;z-index:10;background:rgba(11,10,18,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;z-index:20}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(139,92,246,.13),transparent 60%)}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 75%)}
+.bar{position:sticky;top:0;z-index:10;background:rgba(11,10,18,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .bar>div{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between}
 .logo{font:800 20px var(--display);color:var(--ink);text-decoration:none}
-.bar nav{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px}
-.bar nav a{color:var(--mute);text-decoration:none}.bar nav a:hover{color:var(--ink)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.bar nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}
+.bar nav a{color:var(--mute);text-decoration:none;transition:color .2s}.bar nav a:hover{color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+main,footer{position:relative;z-index:1}
 </style>
+<div id="prog"></div><div class="bg"></div><div class="glow" id="glow"></div>
 <header class="bar"><div>
 <a class="logo" href="#top">Shayan Ali</a>
-<nav aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections"><a href="#about">About</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#volunteering">Volunteering</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <style>
 .hero{position:relative;overflow:hidden}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
-.o1{width:460px;height:460px;background:#8B5CF6;top:-120px;left:-120px}
-.o2{width:420px;height:420px;background:#FF8A3D;top:40px;right:-140px;opacity:.38;animation-delay:-6s}
-@keyframes drift{from{transform:translate(0,0)}to{transform:translate(40px,30px)}}
-.hero .in{position:relative;padding:104px 24px 72px;display:flex;flex-direction:column;gap:26px;align-items:flex-start}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.o1{width:480px;height:480px;background:#8B5CF6;top:-140px;left:-140px;opacity:.5}
+.o2{width:440px;height:440px;background:#FF8A3D;top:60px;right:-160px;opacity:.36;animation-delay:-6s}
+.o3{width:300px;height:300px;background:#D86AB0;bottom:-120px;left:38%;opacity:.28;animation-delay:-3s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,40px) scale(1.12)}}
+.hero .in{position:relative;padding:96px 24px 72px;display:flex;flex-wrap:wrap;gap:56px 40px;align-items:center;justify-content:space-between}
+.hero .l{flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
 .tag{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(20,18,31,.8);font-size:14px;font-weight:500;color:var(--soft)}
-.tag i{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.18)}
-.hero h1{font-weight:800;font-size:clamp(52px,11vw,132px);line-height:.98;letter-spacing:-.035em;animation:rise .8s ease both}
-.sub{margin:0;max-width:36em;font-size:clamp(18px,2.4vw,23px);color:var(--soft);animation:rise .8s .12s ease both}
-.btns{display:flex;flex-wrap:wrap;gap:14px;animation:rise .8s .24s ease both}
+.tag i{width:8px;height:8px;border-radius:50%;background:#4ADE80;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}100%{box-shadow:0 0 0 12px rgba(74,222,128,0)}}
+.hero h1{font-weight:800;font-size:clamp(50px,9.5vw,112px);line-height:.98;letter-spacing:-.035em}
+.role{font:600 clamp(20px,3vw,30px) var(--display);color:var(--soft);min-height:1.4em}
+.role b{color:var(--o)}.caret{display:inline-block;width:3px;height:1em;background:var(--o);margin-left:4px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sub{margin:0;max-width:34em;font-size:19px;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
 .btn{display:inline-block;padding:15px 28px;border-radius:12px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn.p{background:var(--grad);color:#14101F;box-shadow:0 10px 30px -10px rgba(255,138,61,.6)}
+.btn:hover{transform:translateY(-3px)}
+.btn.p{background:var(--grad);background-size:200% auto;color:#14101F;box-shadow:0 10px 30px -10px rgba(255,138,61,.6);animation:shine 5s linear infinite}
 .btn.s{border:1px solid #3B3560;color:var(--ink);background:rgba(20,18,31,.6)}
-@keyframes rise{from{transform:translateY(18px)}to{transform:none}}
-.stats{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;width:100%}
-.stat{flex:1 1 180px;min-width:0;padding:22px 24px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
-.stat b{display:block;font:800 44px/1 var(--display);margin-bottom:8px}
-.stat span{color:var(--mute);font-size:15px}
+.btn.s:hover{border-color:var(--o)}
+.pic{position:relative;flex:0 1 380px;width:min(380px,82vw);aspect-ratio:1;margin-inline:auto}
+.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#8B5CF6,#D86AB0,#FF8A3D,#8B5CF6);animation:spin 8s linear infinite;filter:blur(2px)}
+.ring::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--bg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pic img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);border-radius:50%;object-fit:cover;background:var(--panel);animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.chip2{position:absolute;padding:10px 16px;border-radius:14px;background:rgba(20,18,31,.92);border:1px solid #3B3560;font-size:14px;font-weight:700;box-shadow:0 14px 30px -12px rgba(0,0,0,.7);white-space:nowrap;animation:float 5s ease-in-out infinite}
+.chip2 span{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+.c1{left:-8%;top:10%}.c2{right:-6%;top:44%;animation-delay:-1.6s}.c3{left:2%;bottom:2%;animation-delay:-3.2s}
+@keyframes float{50%{transform:translateY(-12px)}}
+@media (max-width:520px){.c1{left:-2%}.c2{right:-2%}}
 </style>
 <main>
 <section id="top" class="hero">
-<div class="orb o1"></div><div class="orb o2"></div>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <div class="wrap in">
-<style>
-.ph{width:min(240px,62vw);aspect-ratio:1;border-radius:50%;padding:5px;background:var(--grad);box-shadow:0 24px 60px -20px rgba(139,92,246,.65)}
-.ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:var(--panel)}
-@media (min-width:900px){.ph{position:absolute;right:24px;top:132px;width:290px}}
-</style>
-<div class="ph"><img src="photo.jpg" alt="Portrait of Shayan Ali" width="300" height="300"></div>
-<span class="tag"><i></i>Open to remote roles</span>
+<div class="l">
+<span class="tag"><i></i>Open to work · remote or on-site</span>
 <h1>Hi, I'm<br><span class="g">Shayan Ali</span></h1>
-<p class="sub">Web3 community manager. I keep Discord and Telegram communities safe from bot raids, phishing and scams, and grow regional communities from zero.</p>
-<div class="btns"><a class="btn p" href="#contact">Get in touch</a><a class="btn s" href="#experience">See my experience</a></div>
-<div class="stats">
-<div class="stat"><b class="g">2+</b><span>years managing communities</span></div>
-<div class="stat"><b class="g">4</b><span>projects: YOM, Starbot, Growgami, Yieldly</span></div>
-<div class="stat"><b class="g">9</b><span>professional certifications</span></div>
-<div class="stat"><b class="g">6</b><span>languages spoken</span></div>
+<div class="role" aria-live="off">I'm a <b id="typed">Community Manager</b><span class="caret"></span></div>
+<p class="sub">I keep communities of hundreds of thousands safe and active, run stock rooms to 98–99% accuracy, and bring Navy discipline to both.</p>
+<div class="btns"><a class="btn p" href="#contact">Get in touch</a><a class="btn s" href="#journey">See my journey</a><a class="btn s" href="https://www.linkedin.com/in/helloshayanali">LinkedIn</a></div>
+</div>
+<div class="pic">
+<div class="ring"></div>
+<img src="photo.jpg" alt="Portrait of Shayan Ali" width="600" height="600">
+<div class="chip2 c1">459K members<span>moderated across Telegram, X, Discord</span></div>
+<div class="chip2 c2">98–99% accuracy<span>stock vs ERP records</span></div>
+<div class="chip2 c3">Pakistan Navy<span>4 yrs 7 mos of service</span></div>
 </div>
 </div>
 </section>
 
 <style>
-.mq{border-block:1px solid var(--line);background:var(--panel);overflow:hidden;white-space:nowrap}
-.mq div{display:inline-flex;gap:48px;padding:16px 0;animation:mq 38s linear infinite;font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.stats{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:8px}
+.stat{flex:1 1 200px;min-width:0;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.stat b{display:block;font:800 46px/1 var(--display);margin-bottom:8px}
+.stat span{color:var(--mute);font-size:15px}
+.mq{margin-top:48px;border-block:1px solid var(--line);background:var(--panel);overflow:hidden;white-space:nowrap}
+.mq div{display:inline-flex;gap:48px;padding:16px 0;animation:mq 40s linear infinite;font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .mq span::after{content:"✦";margin-left:48px;color:var(--p)}
 @keyframes mq{to{transform:translateX(-50%)}}
 </style>
+<section class="wrap" style="padding-top:8px">
+<div class="stats">
+<div class="stat rv"><b class="g" data-count="459" data-suf="K+">459K+</b><span>community members moderated</span></div>
+<div class="stat rv" style="--d:.08s"><b class="g" data-count="18000" data-suf="+">18,000+</b><span>spare-part units managed, about 1,500 SKUs</span></div>
+<div class="stat rv" style="--d:.16s"><b class="g">98–99%</b><span>stock accuracy against ERP records</span></div>
+<div class="stat rv" style="--d:.24s"><b class="g">4.5</b><span>years in the Pakistan Navy</span></div>
+<div class="stat rv" style="--d:.32s"><b class="g" data-count="10" data-suf="">10</b><span>professional certifications</span></div>
+</div>
+</section>
 <div class="mq" aria-hidden="true"><div>
-<span>Discord moderation</span><span>Telegram management</span><span>Raid defence</span><span>Phishing control</span><span>Community growth</span><span>Event hosting</span><span>Web3 content</span><span>Crisis management</span>
-<span>Discord moderation</span><span>Telegram management</span><span>Raid defence</span><span>Phishing control</span><span>Community growth</span><span>Event hosting</span><span>Web3 content</span><span>Crisis management</span>
+<span>Community management</span><span>Discord and Telegram moderation</span><span>Inventory control</span><span>Cycle counting</span><span>ERP systems</span><span>Raid and phishing defence</span><span>Leadership under pressure</span><span>Warehouse safety</span>
+<span>Community management</span><span>Discord and Telegram moderation</span><span>Inventory control</span><span>Cycle counting</span><span>ERP systems</span><span>Raid and phishing defence</span><span>Leadership under pressure</span><span>Warehouse safety</span>
 </div></div>
 
 <style>
-.sec{padding-top:96px}
+.sec{padding-top:104px}
 .eyebrow{margin:0 0 14px;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--o)}
 .sec h2.t{font-weight:800;font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.025em;margin-bottom:36px}
 .about{display:flex;flex-wrap:wrap;gap:32px 64px;align-items:flex-start}
 .about .t{flex:1 1 380px;min-width:0;margin:0}
 .about .b{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px;color:var(--soft);font-size:19px}
 .about p{margin:0}
+.hl{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.hl span{padding:8px 16px;border:1px solid #3B3560;border-radius:999px;background:var(--panel2);font-size:15px;font-weight:500}
 </style>
 <section id="about" class="sec wrap">
-<p class="eyebrow">About</p>
+<p class="eyebrow rv">About</p>
 <div class="about">
-<h2 class="t" style="font-weight:800;font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.025em">Safe, active communities <span class="g">that keep growing.</span></h2>
-<div class="b">
-<p>I'm a Web3 community manager with experience in server security and crisis management. I defend Discord and Telegram communities against bot raids, phishing and social engineering.</p>
-<p>I've built regional communities from scratch and run high-traffic events for projects like YOM and Starbot. I'm certified in Google AI Essentials and Web 3.0 and Blockchain Fundamentals.</p>
+<h2 class="t rv" style="font-weight:800;font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.025em">One mindset, <span class="g">three worlds.</span></h2>
+<div class="b rv" style="--d:.1s">
+<p>I started in the Pakistan Navy, where I trained as a marine technician and later qualified as a Navy SEAL with the Special Service Group (Navy). That is where I learned to lead, stay calm and decide under pressure.</p>
+<p>I keep inventory accurate, traceable and free of surprises. At iMotorbike's Penang hub I run an 18,000-unit spare parts store across about 1,500 SKUs, with 1,500 to 2,000 transactions a month. Stock records match the physical count 98 to 99 percent of the time, thanks to daily cycle counts and reconciliation against the ERP, and monthly aging reviews keep shrinkage close to zero.</p>
+<p>I turn stock data into decisions for finance and operations. Alongside that, I moderate Web3 communities of around 459,000 members, defending them from raids, phishing and misinformation.</p>
+<p>I'm ready for more responsibility: an inventory, supply chain, operations or community role where I can lead accuracy and process improvement, anywhere in the world.</p>
+<div class="hl"><span>Penang, Malaysia</span><span>Urdu · English · Hindi · Pashto</span><span>Open to work</span></div>
 </div></div>
 </section>
 
 <style>
-.tl{position:relative;display:flex;flex-direction:column;gap:20px;padding-left:34px}
-.tl::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:linear-gradient(#8B5CF6,#FF8A3D)}
-.job{position:relative;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:18px;transition:transform .2s,border-color .2s}
-.job:hover{transform:translateY(-3px);border-color:#4B3F86}
-.job::before{content:"";position:absolute;left:-34px;top:36px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--o);box-shadow:0 0 0 5px rgba(255,138,61,.15)}
-.job .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline;margin-bottom:14px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.fb{padding:10px 20px;border-radius:999px;border:1px solid #3B3560;background:var(--panel);color:var(--soft);font:600 15px var(--body);cursor:pointer;transition:all .2s}
+.fb:hover{border-color:var(--o);color:var(--ink)}
+.fb[aria-pressed="true"]{background:var(--grad);color:#14101F;border-color:transparent}
+.tl{position:relative;display:flex;flex-direction:column;gap:22px;padding-left:38px}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl::after{content:"";position:absolute;left:9px;top:8px;width:2px;height:calc((100% - 16px)*var(--fill,0));background:linear-gradient(#8B5CF6,#FF8A3D);box-shadow:0 0 14px rgba(255,138,61,.6)}
+.job{position:relative;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .25s,border-color .25s}
+.job::before{content:"";position:absolute;left:-38px;top:38px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--o);box-shadow:0 0 0 6px rgba(255,138,61,.14);z-index:2}
+.job::after{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--cx,50%) var(--cy,0%),rgba(139,92,246,.16),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.job:hover{transform:translateY(-4px);border-color:#4B3F86}.job:hover::after{opacity:1}
+.job.navy::before{border-color:var(--p);box-shadow:0 0 0 6px rgba(139,92,246,.16)}
+.job.ops::before{border-color:#D86AB0;box-shadow:0 0 0 6px rgba(216,106,176,.16)}
+.job .top{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline;margin-bottom:6px}
 .job h3{font-size:24px;font-weight:800}
-.job .co{color:var(--o);font-weight:700}
+.job .co{margin:0 0 14px;font-weight:700;color:var(--o)}
 .job .d{color:var(--mute);font-size:15px;font-weight:500}
-.job ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--soft)}
+.job .wh{display:inline-block;margin-left:10px;padding:3px 10px;border:1px solid #3B3560;border-radius:999px;font-size:12px;font-weight:700;color:var(--soft);letter-spacing:.04em;text-transform:uppercase}
+.job ul{position:relative;margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--soft)}
+.job[hidden]{display:none}
 </style>
-<section id="experience" class="sec wrap">
-<p class="eyebrow">Experience</p>
-<h2 class="t">Where I've <span class="g">worked.</span></h2>
-<div class="tl">
-<article class="job"><div class="top"><h3>Community Manager <span class="co">· YOM</span></h3><span class="d">2025</span></div><ul>
-<li>Run daily operations of the Telegram and Discord channels, keeping members engaged and answering their questions.</li>
-<li>Organise cross-platform initiatives and keep communication flowing to strengthen participation.</li></ul></article>
-<article class="job"><div class="top"><h3>Content Creator <span class="co">· Growgami</span></h3><span class="d">2025</span></div><ul>
+<section id="journey" class="sec wrap">
+<p class="eyebrow rv">Journey</p>
+<h2 class="t rv">My career, <span class="g">start to now.</span></h2>
+<div class="filters rv" role="group" aria-label="Filter experience">
+<button class="fb" type="button" data-f="all" aria-pressed="true">Everything</button>
+<button class="fb" type="button" data-f="community" aria-pressed="false">Community and Web3</button>
+<button class="fb" type="button" data-f="ops" aria-pressed="false">Inventory and operations</button>
+<button class="fb" type="button" data-f="navy" aria-pressed="false">Navy</button>
+</div>
+<div class="tl" id="tl">
+<article class="job community rv" data-c="community"><div class="top"><h3>Community Manager<span class="wh">Present</span></h3><span class="d">Oct 2025 – Present</span></div><p class="co">YOM · Freelance · Remote</p><ul>
+<li>Moderate discussions across Telegram, X and Discord, communities of about 459,000 members in total, resolving member concerns and keeping conversations constructive.</li>
+<li>Identify and address misinformation to protect the accuracy of community discussions.</li>
+<li>Act as the liaison between the YOM team and its members, sharing clear, timely updates on product releases and network milestones.</li></ul></article>
+<article class="job ops rv" data-c="ops"><div class="top"><h3>Inventory Controller</h3><span class="d">Dec 2025 – Dec 2026</span></div><p class="co">iMotorbike · Contract · Penang, Malaysia</p><ul>
+<li>Managed the in-house spare parts store at iMotorbike's Penang hub: 18,000+ units, about 1,500 SKUs, and 1,500 to 2,000 transactions a month.</li>
+<li>Kept stock accuracy at 98 to 99 percent against ERP records through daily cycle counts and reconciliation.</li>
+<li>Ran monthly stock aging analysis and audits, keeping shrinkage close to zero.</li>
+<li>Sent stock reports to finance and operations to support purchasing and turnover decisions.</li>
+<li>Kept high-turnover consumables stocked to support a 170-point inspection and reconditioning timeline.</li></ul></article>
+<article class="job community rv" data-c="community"><div class="top"><h3>Content Creator</h3><span class="d">2025</span></div><p class="co">Growgami · Web3</p><ul>
 <li>Created content for the Plasma blockchain, the $XPL token and the Plasma One neobank.</li>
 <li>Wrote educational and story-driven posts that explained ecosystem features and kept the brand consistent for Web3 audiences.</li>
 <li>Recognised as a top-performing creator on the team, with ideas that improved social campaigns and community growth.</li></ul></article>
-<article class="job"><div class="top"><h3>Social Media Moderator <span class="co">· Starbot</span></h3><span class="d">2023 – 2024</span></div><ul>
+<article class="job ops rv" data-c="ops"><div class="top"><h3>Warehouse Operator</h3><span class="d">Dec 2023 – Nov 2025</span></div><p class="co">Behn Meyer Group · Contract · Johor, Malaysia</p><ul>
+<li>Checked receiving of agrochemical and crop protection shipments against purchase orders, flagging damage and discrepancies before stock entered the records.</li>
+<li>Organised stock by product type, batch number and expiry date, and ran regular stock checks so the physical count matched the system.</li>
+<li>Kept to safety standards for hazardous materials, including labelling, storage segregation and PPE use, while operating forklifts and pallet jacks.</li></ul></article>
+<article class="job community rv" data-c="community"><div class="top"><h3>Social Media Moderator</h3><span class="d">2023 – 2024</span></div><p class="co">Starbot · Web3</p><ul>
 <li>Defended Discord and Telegram servers against coordinated bot raids and phishing attempts.</li>
 <li>Identified and removed malicious actors trying to scam or socially engineer members.</li>
 <li>Configured auto-moderation bots (Wick, Dyno, Rose) to filter spam and block harmful links in real time.</li>
 <li>Enforced strict security rules during high-traffic events.</li>
 <li>Built Starbot's South Asian community from scratch with localised strategies that created a strong regional presence.</li></ul></article>
-<article class="job"><div class="top"><h3>Social Media Moderator <span class="co">· Yieldly Finance</span></h3><span class="d">2021 – 2022</span></div><ul>
+<article class="job navy rv" data-c="navy"><div class="top"><h3>Navy SEAL, Special Service Group (Navy)</h3><span class="d">Jun 2021 – Aug 2023</span></div><p class="co">Pakistan Navy · Karachi</p><ul>
+<li>Completed a demanding selection and training programme, qualifying in close-quarters combat, airborne and waterborne operations, and combat rescue.</li>
+<li>Appointed Land Navigation Leader during survival missions, making decisions in high-risk field conditions.</li></ul></article>
+<article class="job community rv" data-c="community"><div class="top"><h3>Social Media Moderator</h3><span class="d">2021 – 2022</span></div><p class="co">Yieldly Finance · Web3</p><ul>
 <li>Moderated Telegram and Discord communities day to day.</li>
 <li>Coordinated cross-platform events and communications to support retention and growth.</li></ul></article>
+<article class="job navy rv" data-c="navy"><div class="top"><h3>Marine Technician</h3><span class="d">Feb 2019 – May 2021</span></div><p class="co">Pakistan Navy · Karachi</p><ul>
+<li>Trained in disaster and crisis management, including rescue operations and emergency response.</li>
+<li>Selected as Parade Commander for a training batch based on leadership and discipline evaluations.</li></ul></article>
 </div>
 </section>
 
 <style>
 .cols{display:flex;flex-wrap:wrap;gap:20px}
-.box{flex:1 1 460px;min-width:0;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.box{flex:1 1 460px;min-width:0;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:20px}
 .box h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:18px;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{padding:9px 16px;border:1px solid #3B3560;border-radius:999px;background:var(--panel2);font-size:15px;font-weight:500;transition:background .2s,border-color .2s}
-.chip:hover{border-color:var(--o);background:#241B2E}
+.chip{padding:9px 16px;border:1px solid #3B3560;border-radius:999px;background:var(--panel2);font-size:15px;font-weight:500;transition:transform .2s,border-color .2s,background .2s}
+.chip:hover{transform:translateY(-3px) scale(1.04);border-color:var(--o);background:#241B2E}
 </style>
 <section id="skills" class="sec wrap">
-<p class="eyebrow">Skills</p>
-<h2 class="t">What I'm <span class="g">good at.</span></h2>
+<p class="eyebrow rv">Skills</p>
+<h2 class="t rv">What I'm <span class="g">good at.</span></h2>
 <div class="cols">
-<div class="box"><h3>Community and people</h3><div class="chips"><span class="chip">Community Engagement</span><span class="chip">Communication</span><span class="chip">Content Creation</span><span class="chip">Campaign Management</span><span class="chip">Crisis Control</span><span class="chip">Attention to Detail</span><span class="chip">Conflict Resolution</span></div></div>
-<div class="box"><h3>Tools</h3><div class="chips"><span class="chip">Discord Server Management</span><span class="chip">Prompt Engineering</span><span class="chip">Google Workspace</span><span class="chip">Canva and Figma</span><span class="chip">Google Analytics</span><span class="chip">Slack and Lark</span><span class="chip">Buffer and Facebook Ads</span><span class="chip">CapCut and DaVinci Resolve</span></div></div>
+<div class="box rv"><h3>Community and Web3</h3><div class="chips"><span class="chip">Community Management</span><span class="chip">Discord, Telegram and X Moderation</span><span class="chip">Raid and Phishing Defence</span><span class="chip">Crisis Management</span><span class="chip">Event Hosting</span><span class="chip">Content Creation</span><span class="chip">Campaign Management</span><span class="chip">Wick, Dyno and Rose</span></div></div>
+<div class="box rv" style="--d:.1s"><h3>Inventory and operations</h3><div class="chips"><span class="chip">Inventory Control</span><span class="chip">Cycle Counting</span><span class="chip">ERP Systems</span><span class="chip">Stock Aging and Audits</span><span class="chip">Stock Reporting</span><span class="chip">Receiving and Put-away</span><span class="chip">Forklift and Pallet Jack</span><span class="chip">Workplace Health and Safety</span></div></div>
+<div class="box rv"><h3>Leadership and field</h3><div class="chips"><span class="chip">Leadership</span><span class="chip">Land Navigation</span><span class="chip">Rescue and Emergency Response</span><span class="chip">Decisions Under Pressure</span><span class="chip">Conflict Resolution</span><span class="chip">Attention to Detail</span></div></div>
+<div class="box rv" style="--d:.1s"><h3>Tools</h3><div class="chips"><span class="chip">Google Workspace</span><span class="chip">Canva and Figma</span><span class="chip">Google Analytics</span><span class="chip">Slack and Lark</span><span class="chip">Buffer and Facebook Ads</span><span class="chip">CapCut and DaVinci Resolve</span><span class="chip">Prompt Engineering</span></div></div>
 </div>
 </section>
 
 <style>
 .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.cert{padding:22px 24px;background:var(--panel);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,border-color .2s}
-.cert:hover{transform:translateY(-3px);border-color:#4B3F86}
+.cert{position:relative;padding:22px 24px;background:var(--panel);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;gap:6px;transition:transform .25s,border-color .25s;overflow:hidden}
+.cert::after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--cx,50%) var(--cy,0%),rgba(255,138,61,.14),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.cert:hover{transform:translateY(-4px);border-color:#4B3F86}.cert:hover::after{opacity:1}
 .cert b{font:700 18px/1.3 var(--display)}
 .cert span{color:var(--mute);font-size:15px}
 </style>
 <section id="certifications" class="sec wrap">
-<p class="eyebrow">Certifications</p>
-<h2 class="t">Always <span class="g">learning.</span></h2>
+<p class="eyebrow rv">Certifications</p>
+<h2 class="t rv">Always <span class="g">learning.</span></h2>
 <div class="certs">
-<div class="cert"><b>Meta Social Media Marketing Professional</b><span>Coursera · Aug 2025</span></div>
-<div class="cert"><b>Social Media Management</b><span>Coursera · Apr 2025</span></div>
-<div class="cert"><b>Web 3.0 and Blockchain Fundamentals</b><span>Coursera · Feb 2025</span></div>
-<div class="cert"><b>Gen AI: Beyond the Chatbot</b><span>Coursera · Jan 2025</span></div>
-<div class="cert"><b>Google AI Essentials</b><span>Coursera · Aug 2024</span></div>
-<div class="cert"><b>Canva Design Essentials Specialization</b><span>Coursera · Jun 2024</span></div>
-<div class="cert"><b>Public Speaking</b><span>Coursera · Apr 2024</span></div>
-<div class="cert"><b>Introduction to Front-End Development</b><span>Coursera · Mar 2024</span></div>
-<div class="cert"><b>Web Development Fundamentals</b><span>IBM Skills Build · Feb 2024</span></div>
+<div class="cert rv" style="--d:0.00s"><b>Gen AI: Beyond the Chatbot</b><span>Google Cloud Education · Dec 2025 · ID W9YTANLOS0S3</span></div>
+<div class="cert rv" style="--d:0.06s"><b>Google AI Essentials</b><span>Google · Sep 2025 · ID 20TZNNH2N4QD</span></div>
+<div class="cert rv" style="--d:0.12s"><b>Web3 and Blockchain Fundamentals</b><span>INSEAD · Sep 2025 · ID UAKV5QY1VQEK</span></div>
+<div class="cert rv" style="--d:0.00s"><b>Finding Your Professional Voice: Confidence and Impact</b><span>University of London · Sep 2025 · ID AV8Y2W5OGWUL</span></div>
+<div class="cert rv" style="--d:0.06s"><b>Web Development Fundamentals</b><span>IBM · Jan 2025</span></div>
+<div class="cert rv" style="--d:0.12s"><b>Meta Social Media Marketing Professional</b><span>Coursera</span></div>
+<div class="cert rv" style="--d:0.00s"><b>Social Media Management</b><span>Coursera</span></div>
+<div class="cert rv" style="--d:0.06s"><b>Canva Design Essentials Specialization</b><span>Coursera</span></div>
+<div class="cert rv" style="--d:0.12s"><b>Public Speaking</b><span>Coursera</span></div>
+<div class="cert rv" style="--d:0.00s"><b>Introduction to Front-End Development</b><span>Coursera</span></div>
 </div>
 </section>
 
 <style>
+.vol{display:flex;flex-wrap:wrap;gap:20px}
+.vol article{flex:1 1 460px;min-width:0;padding:30px;background:var(--panel);border:1px solid var(--line);border-radius:20px;transition:transform .25s,border-color .25s}
+.vol article:hover{transform:translateY(-4px);border-color:#4B3F86}
+.vol h3{font-size:22px;font-weight:800;margin-bottom:4px}.vol .co{margin:0 0 4px;font-weight:700;color:var(--o)}.vol .d{margin:0 0 14px;color:var(--mute);font-size:15px}.vol p.x{margin:0;color:var(--soft)}
+.cause{display:inline-block;margin-bottom:12px;padding:3px 12px;border:1px solid #3B3560;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+.caus{margin-top:26px;color:var(--mute);font-size:16px}
+</style>
+<section id="volunteering" class="sec wrap">
+<p class="eyebrow rv">Volunteering</p>
+<h2 class="t rv">Giving <span class="g">back.</span></h2>
+<div class="vol">
+<article class="rv"><span class="cause">Environment</span><h3>Volunteer, Expedition Indus</h3><p class="co">Serena Hotels · with the Pakistan Navy team</p><p class="d">Apr 2022 – May 2022</p><p class="x">Joined Pakistan's first river-rafting voyage along the Indus, organised by Serena Hotels as part of its Adventure Diplomacy initiative and led by filmmaker Wajahat Malik. The expedition covered about 2,300 km in 45 days. I joined at Jehangira in Swabi and travelled by boat with a team of eight until we reached the sea at Karachi, over 1,600 km in 27 consecutive days.</p></article>
+<article class="rv" style="--d:.1s"><span class="cause">Disaster and humanitarian relief</span><h3>Volunteer, COVID-19 relief</h3><p class="co">National Disaster Management Authority Pakistan</p><p class="d">Sep 2020 – Oct 2020</p><p class="x">Volunteered with the Pakistan Navy in food distribution drives organised by the NDMA during the COVID-19 pandemic, helping families who needed essential supplies.</p></article>
+</div>
+<p class="caus rv">Open to volunteering for: animal welfare, arts and culture, civil rights, children, disaster relief, economic empowerment, education, environment, health, human rights, veteran support, social services, science and technology, poverty alleviation.</p>
+</section>
+
+<style>
 .trio{display:flex;flex-wrap:wrap;gap:20px}
-.trio>div{flex:1 1 280px;min-width:0;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.trio>div{flex:1 1 280px;min-width:0;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:20px}
 .trio h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--o);margin-bottom:12px;font-weight:700}
 .trio p{margin:0;color:var(--soft)}.trio strong{color:var(--ink);font-size:19px}
+.lang{display:flex;flex-direction:column;gap:10px}
+.lang div{display:flex;justify-content:space-between;gap:12px;color:var(--soft)}
+.lang i{display:block;height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}
+.lang i::before{content:"";display:block;height:100%;width:var(--w);background:var(--grad);border-radius:6px;transform-origin:0 50%}
+.js .lang i::before{transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.js .in .lang i::before,.js .lang.in i::before{transform:none}
 </style>
 <section id="more" class="sec wrap"><div class="trio">
-<div><h3>Education</h3><p><strong>BS Mass Communication</strong><br>University of Peshawar</p></div>
-<div><h3>Languages</h3><p>English, Hindi, Urdu, Pashto, Punjabi, Malay</p></div>
-<div><h3>Outside work</h3><p>Trail running, swimming, cycling, video gaming, vibe coding</p></div>
+<div class="rv"><h3>Education</h3><p><strong>Matriculation</strong><br>Mardan Board, completed 2018</p></div>
+<div class="rv" style="--d:.1s"><h3>Languages</h3>
+<div class="lang" id="lang">
+<div><span>Urdu</span><span>Fluent</span></div><i style="--w:100%"></i>
+<div><span>English</span><span>Fluent</span></div><i style="--w:100%"></i>
+<div><span>Pashto</span><span>Fluent</span></div><i style="--w:100%"></i>
+<div><span>Hindi</span><span>Fluent</span></div><i style="--w:96%"></i>
+<div><span>Punjabi</span><span>Conversational</span></div><i style="--w:60%"></i>
+<div><span>Malay</span><span>Learning</span></div><i style="--w:38%"></i>
+</div></div>
+<div class="rv" style="--d:.2s"><h3>Outside work</h3><p>Trail running, swimming, cycling, video gaming, vibe coding</p></div>
 </div></section>
 
 <style>
-.cta{position:relative;overflow:hidden;padding:64px 32px;border:1px solid #3B3560;border-radius:28px;background:linear-gradient(135deg,#1A1432 0%,#241628 100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
-.cta::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#FF8A3D;filter:blur(120px);opacity:.18;right:-120px;bottom:-200px}
-.cta h2{position:relative;font-weight:800;font-size:clamp(34px,6vw,64px);line-height:1.05;letter-spacing:-.03em}
-.cta p{position:relative;margin:0;max-width:30em;color:var(--soft);font-size:19px}
-.mail{position:relative;display:inline-block;padding:16px 30px;border-radius:12px;background:var(--grad);color:#14101F;font-weight:700;font-size:18px;overflow-wrap:anywhere}
-.meta{position:relative;color:var(--mute);font-size:15px}
+.cta{position:relative;overflow:hidden;padding:72px 32px;border:1px solid #3B3560;border-radius:30px;background:linear-gradient(135deg,#1A1432 0%,#241628 100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
+.cta::before{content:"";position:absolute;width:460px;height:460px;border-radius:50%;background:#FF8A3D;filter:blur(120px);opacity:.2;right:-140px;bottom:-220px;animation:drift 12s ease-in-out infinite alternate}
+.cta::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#8B5CF6;filter:blur(120px);opacity:.22;left:-140px;top:-220px;animation:drift 14s ease-in-out infinite alternate-reverse}
+.cta>*{position:relative;z-index:1}
+.cta h2{font-weight:800;font-size:clamp(34px,6vw,64px);line-height:1.05;letter-spacing:-.03em}
+.cta p{margin:0;max-width:30em;color:var(--soft);font-size:19px}
+.mail{display:inline-block;padding:16px 30px;border-radius:14px;background:var(--grad);background-size:200% auto;color:#14101F;font-weight:700;font-size:19px;text-decoration:none;overflow-wrap:anywhere;animation:shine 5s linear infinite;transition:transform .2s}
+.mail:hover{transform:translateY(-3px) scale(1.03)}
+.links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.meta{color:var(--mute);font-size:15px}
 </style>
 <section id="contact" class="sec wrap">
-<div class="cta">
-<h2>Let's build a <span class="g">great community.</span></h2>
-<p>Open to remote community management and moderation roles. Send a message and I will reply.</p>
-<span class="mail">your-new-email@example.com</span>
-<span class="meta">Penang, Malaysia · Remote</span>
+<div class="cta rv">
+<h2>Let's work <span class="g">together.</span></h2>
+<p>Community management, moderation, inventory, supply chain or operations roles, anywhere in the world. Send me a message and I will reply.</p>
+<a class="mail" href="mailto:helloshayanali@proton.me">helloshayanali@proton.me</a>
+<div class="links"><a class="btn s" href="https://www.linkedin.com/in/helloshayanali">LinkedIn</a></div>
+<span class="meta">Penang, Malaysia · Remote or on-site</span>
 </div>
 </section>
 </main>
 
 <style>footer{padding:56px 24px 44px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;color:var(--mute);font-size:15px}</style>
-<footer class="wrap"><span>Shayan Ali · Community Manager</span><span>References available on request.</span></footer>
+<footer class="wrap"><span>Shayan Ali · Community Manager and Inventory Controller</span><span>References available on request.</span></footer>
+
+<script>
+(function(){
+var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* reveal on scroll */
+var rvs=[].slice.call(document.querySelectorAll('.rv'));
+if('IntersectionObserver' in window&&!rm){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  rvs.forEach(function(el){io.observe(el)});
+}else{rvs.forEach(function(el){el.classList.add('in')})}
+/* count up */
+if(!rm&&'IntersectionObserver' in window){
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;co.unobserve(e.target);
+    var el=e.target,t=+el.dataset.count,suf=el.dataset.suf||'',s=null;
+    function step(ts){if(!s)s=ts;var p=Math.min((ts-s)/1400,1),v=Math.round(t*(1-Math.pow(1-p,3)));
+      el.textContent=(t>=1000?v.toLocaleString('en-US'):v)+(p<1?'':suf);if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  })},{threshold:.6});
+  [].forEach.call(document.querySelectorAll('[data-count]'),function(el){co.observe(el)});
+}
+/* language bars */
+var lg=document.getElementById('lang');
+if(lg){if('IntersectionObserver' in window&&!rm){var lo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){lg.classList.add('in');lo.disconnect()}})},{threshold:.3});lo.observe(lg)}else{lg.classList.add('in')}}
+/* typed roles */
+var roles=['Community Manager','Discord and Telegram Moderator','Inventory Controller','Former Navy SEAL','Web3 Content Creator'],tp=document.getElementById('typed');
+if(tp&&!rm){var ri=0,ci=roles[0].length,del=true;
+  (function tick(){var w=roles[ri];
+    if(del){ci--;tp.textContent=w.slice(0,ci);if(ci<=0){del=false;ri=(ri+1)%roles.length}setTimeout(tick,35)}
+    else{var n=roles[ri];ci++;tp.textContent=n.slice(0,ci);if(ci>=n.length){del=true;setTimeout(tick,1800)}else setTimeout(tick,70)}
+  })();
+  setTimeout(function(){},0);
+}
+/* progress bar, timeline fill */
+var pg=document.getElementById('prog'),tl=document.getElementById('tl');
+function onScroll(){
+  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  if(pg)pg.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';
+  if(tl){var r=tl.getBoundingClientRect(),vh=window.innerHeight,f=(vh*.6-r.top)/r.height;tl.style.setProperty('--fill',Math.max(0,Math.min(1,f)))}
+}
+window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();
+/* cursor glow and card spotlight */
+var glow=document.getElementById('glow');
+window.addEventListener('pointermove',function(e){
+  if(glow){glow.style.setProperty('--mx',e.clientX+'px');glow.style.setProperty('--my',e.clientY+'px')}
+  var c=e.target.closest&&e.target.closest('.job,.cert');
+  if(c){var b=c.getBoundingClientRect();c.style.setProperty('--cx',(e.clientX-b.left)+'px');c.style.setProperty('--cy',(e.clientY-b.top)+'px')}
+},{passive:true});
+/* timeline filter */
+var fbs=[].slice.call(document.querySelectorAll('.fb')),jobs=[].slice.call(document.querySelectorAll('.job'));
+fbs.forEach(function(b){b.addEventListener('click',function(){
+  fbs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  jobs.forEach(function(j){var show=b.dataset.f==='all'||j.dataset.c===b.dataset.f;j.hidden=!show;if(show)j.classList.add('in')});
+  onScroll();
+})});
+})();
+</script>
 </body>
 </html>
